@@ -1,0 +1,5 @@
+tools/
+.claudeignore
+*.log
+*.tmp
+node_modules/
