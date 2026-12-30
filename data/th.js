@@ -28,28 +28,28 @@ items:`สวัสดี|sà-wàt-dii
 หก|hòk
 เจ็ด|jèt
 แปด|bpɛ̀ɛt
-เก้า|gâo
+เก้า|gâao
 สิบ|sìp
 วันนี้|wan-níi
 พรุ่งนี้|phrûng-níi
-เมื่อวาน|mʉ̂a-waan
+เมื่อวาน|mʉ̂ʉa-waan
 ตอนนี้|dtɔɔn-níi
 ตอนเช้า|dtɔɔn cháao
 ตอนกลางคืน|dtɔɔn glaang-khʉʉn
 วันจันทร์|wan jan
 วันอาทิตย์|wan aa-thít
 ตอนนี้กี่โมง|dtɔɔn-níi gìi moong
-เมื่อไหร่|mʉ̂a-rài
+เมื่อไหร่|mʉ̂ʉa-rài
 ฉัน|chǎn|女性用；男性用 ผม
 คุณ|khun
 พ่อ|phɔ̂ɔ
 แม่|mɛ̂ɛ
 พี่ชาย|phîi-chaai
 น้องสาว|nɔ́ɔng-sǎao
-เพื่อน|phʉ̂an
+เพื่อน|phʉ̂ʉan
 ครู|khruu
 เด็ก|dèk
-ครอบครัว|khrɔ̂ɔp-khrua
+ครอบครัว|khrɔ̂ɔp-khruua
 น้ำ|náam
 ข้าว|khâao
 ก๋วยเตี๋ยว|gǔai-dtǐao
@@ -109,17 +109,17 @@ items:`สวัสดี|sà-wàt-dii
 พูด|phûut
 ซื้อ|sʉ́ʉ
 นอน|nɔɔn
-เรียน|rian
+เรียน|riian
 ช่วยด้วย|chûai dûai
 ฉันหลงทาง|chǎn lǒng thaang
 ฉันไม่สบาย|chǎn mâi sà-baai
-ช่วยเรียกหมอหน่อย|chûai rîak mɔ̌ɔ nɔ̀i
+ช่วยเรียกหมอหน่อย|chûai rîiak mɔ̌ɔ nɔ̀i
 โรงพยาบาล|roong-phá-yaa-baan
-ตำรวจ|dtam-rùat
+ตำรวจ|dtam-rùuat
 ร้านขายยา|ráan khǎai yaa
 พาสปอร์ตของฉันหาย|pháat-sà-bpɔ̀ɔt khɔ̌ɔng chǎn hǎai
 เจ็บตรงนี้|jèp dtrong níi
-ฉันแพ้ถั่วลิสง|chǎn phɛ́ɛ thùa-lí-sǒng`,
+ฉันแพ้ถั่วลิสง|chǎn phɛ́ɛ thùua-lí-sǒng`,
 lettersTitle:"44 個子音",lettersNote:"每個字母都有一個代表單字。中、高、低三類子音會影響聲調。",letters:`ก|g・中|ก ไก่|雞
 ข|kh・高|ข ไข่|蛋
 ฃ|kh・高（已不用）|ฃ ขวด|瓶子

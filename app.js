@@ -57,7 +57,7 @@ function home(){
   <div class="stalls">${Object.values(langs).map(L=>`<a class="stall" style="--c:${L.color}" href="#${L.key}"><div class="awn"></div><div class="shop">${pic(L.key)}<b lang="${L.tag}">${L.hi}</b></div><div class="counter"><span>${L.name}</span><small>${(n=>n?`學會 ${n} 個字根`:"還沒開始")(Object.keys(S.root).filter(k=>k.startsWith(L.key+"~")).length)}</small></div></a>`).join("")}</div></div></section>
   <footer class="band"><div class="in"><h2>學習紀錄</h2><p style="margin-top:8px">紀錄只存在這個瀏覽器。換裝置前，先複製備份碼，再到新裝置貼上還原。${canSave?"":"目前瀏覽器不允許儲存，關閉後紀錄會消失。"}</p>
   <input class="field" id="backup-code" placeholder="在這裡貼上備份碼" aria-label="備份碼"><div class="row"><button class="btn" id="cp">複製備份碼</button><button class="btn" id="rs">還原</button></div>
-  <p style="margin-top:22px">發音為電腦合成語音。羅馬拼音是輔助，請以實際聽到的為準。詞源拆解與單字取自 <a href="https://en.wiktionary.org/">Wiktionary</a>（經 kaikki.org 整理，CC BY-SA）、OpenSubtitles 詞頻表（FrequencyWords，CC BY-SA）與開源柬埔寨語詞庫 SBBIC、khmer_segmenter（MIT）；圖片為 Microsoft Fluent Emoji（MIT），部分例句來自 <a href="https://tatoeba.org/">Tatoeba</a>（CC BY 2.0 FR）。中文與記憶句由 AI 協助編寫，少數可能不準確。</p></div></footer>`;
+  <p style="margin-top:22px">發音為電腦合成語音。羅馬拼音是輔助，請以實際聽到的為準。詞源拆解與單字取自 <a href="https://en.wiktionary.org/">Wiktionary</a>（經 kaikki.org 整理，CC BY-SA）、OpenSubtitles 詞頻表（FrequencyWords，CC BY-SA）與開源柬埔寨語詞庫 SBBIC、khmer_segmenter（MIT）；圖片為 Microsoft Fluent Emoji（MIT），部分例句來自 <a href="https://tatoeba.org/">Tatoeba</a>（CC BY 2.0 FR）。句型的範圍與用法參考 <a href="https://jlptsensei.com/">JLPT Sensei</a>、<a href="https://elon.io/">elon.io</a>、<a href="https://www.topikguide.com/">TOPIK Guide</a>、<a href="https://www.edewakaru.com/">絵でわかる日本語</a>、<a href="https://imabi.org/">IMABI</a>、<a href="https://sayhikorean.com/">Say Hi Korean</a>、韓國國立國語院、泰國皇家學院詞典、<a href="https://learningtagalog.com/">Learning Tagalog</a>、密西根州立大學高棉語教材、SEAlang、KBBI、馬來西亞語文局刊物、維基百科與 Wiktionary 等，說明與例句為另外編寫。中文與記憶句由 AI 協助編寫，少數可能不準確。</p></div></footer>`;
   const f=$("#backup-code");
   $("#cp").onclick=async()=>{f.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));f.select();try{await navigator.clipboard.writeText(f.value);toast("已複製備份碼")}catch{toast("請手動複製框內文字")}};
   $("#rs").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(f.value.trim()))));if(!o.box||!o.best)throw 0;S=clean(o);save();home();side();toast("已還原")}catch{toast("備份碼不正確，紀錄沒有變動")}};
@@ -198,7 +198,7 @@ const NAV=[["","house","今天"],["roots","deciduous-tree","字根"],["words","b
 const SV={house:"M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6","deciduous-tree":"M12 3v9M12 12c-4 0-6 3-6 8M12 12c4 0 6 3 6 8M12 12v9",books:"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11",pencil:"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",calendar:"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4","speech-balloon":"M4 5h16v11H11l-5 4v-4H4z","input-latin-letters":"M3 18l5-12 5 12M5 14h6M15 18v-8M15 14a3 3 0 1 1 6 0 3 3 0 0 1-6 0","puzzle-piece":"M4 7h6M14 7h6M4 12h16M4 17h10","busts-in-silhouette":"M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 0 0 0-6M17 14c3 0 4 3 4 6",memo:"M6 3h9l4 4v14H6zM9 11h7M9 15h7",shop:"M4 10h16M5 10V20h14V10M4 10l2-6h12l2 6M10 20v-5h4v5",globe:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18",find:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5"};
 const lineIc=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SV[n]}"/></svg>`;
 function side(){
-  const[a,b=""]=location.hash.slice(1).split("-"),L=Object.hasOwn(langs,a)&&langs[a],g=/^[rc]\d/.test(b)?"roots":/^[wvgt]\d/.test(b)?"words":/^[uq]\d/.test(b)?"units":b=="order"?"quiz":b,n=L?due(L).length:0,cur=c=>c?'aria-current="page"':"";
+  const[a,b=""]=location.hash.slice(1).split("-"),L=Object.hasOwn(langs,a)&&langs[a],g=/^[rc]\d/.test(b)?"roots":/^[wvgt]\d/.test(b)?"words":/^[uq]\d/.test(b)?"units":/^p\d/.test(b)?"grammar":b=="order"?"quiz":b,n=L?due(L).length:0,cur=c=>c?'aria-current="page"':"";
   document.getElementById("nav").innerHTML=`<a href="#home" ${cur(!L&&a!="compare"&&a!="search")}>${lineIc("shop")}所有攤位</a>${L?`<p class="nl"><b>${L.name}</b><span lang="${L.tag}">${L.self}</span></p>${NAV.map(([k,i,t])=>`<a href="#${L.key}${k&&"-"+k}" ${cur(k==g)}>${lineIc(i)}${t}${k=="review"&&n?`<i>${n}</i>`:""}</a>`).join("")}<hr>`:""}<a href="#compare" ${cur(a=="compare")}>${lineIc("globe")}八語對照</a><a href="#search" ${cur(a=="search")}>${lineIc("find")}搜尋</a>`}
 {const B=document.body,mb=document.getElementById("mb"),open=o=>{B.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)};mb.onclick=()=>{open(true);document.querySelector("#nav a").focus()};document.getElementById("sh").onclick=()=>open(false);document.getElementById("nav").addEventListener("click",e=>{if(e.target.closest("a"))open(false)});addEventListener("keydown",e=>{if(e.key=="Escape"&&B.classList.contains("open")){open(false);mb.focus()}})}
 
@@ -212,7 +212,7 @@ async function lang(L,tab){
   if(tab=="words"){const lv=L.words.length/LV;
     box.innerHTML=`<p style="margin-bottom:20px">${L.words.length.toLocaleString()} 個單字，由常用到少用分成 ${Math.ceil(lv)} 級，每級 1,000 字，每 20 字一組。</p><div class="units">${Array.from({length:Math.ceil(lv)},(_,i)=>{const d=doneIn(L,i);return`<a class="unit" href="#${L.key}-v${i+1}"><b>第 ${i+1} 級</b><small lang="${L.tag}">${L.words.slice(i*LV,i*LV+3).map(x=>esc(x.t)).join("、")}</small><span class="row" style="flex-wrap:nowrap"><span class="bar"><i style="width:${d*2}%"></i></span><small>${d}/50</small></span></a>`}).join("")}</div>`}
   if(tab=="letters")box.innerHTML=`<h2>${L.lettersTitle}</h2><p>${L.lettersNote||"點一下聽例字。"}</p><div class="letters">${L.letters.map(x=>`<button class="letter" data-k="${L.key}" data-t="${esc(x.say)}"><b lang="${L.tag}">${x.ch}</b><span>${x.snd}</span>${x.mean?`<span class="r">${x.ch.startsWith(x.say)?"":`<i lang="${L.tag}" style="font-style:normal">${x.say}</i> `}${x.mean}</span>`:""}</button>`).join("")}</div>`;
-  if(tab=="grammar")box.innerHTML=`<div class="gram">${L.grammar.map(g=>`<div><h2>${g.h}</h2><p>${g.b}</p><div class="ex">${pb(L.key,g.t.split("→").pop().trim())}<div>${T(L,g.t)}${R(g.r)}<div>${g.zh}</div></div></div></div>`).join("")}</div>`;
+  if(tab=="grammar")return patList(L,box);
   if(tab=="talk"){const D=L.dialog.lines;
     box.innerHTML=`<div class="narrow"><h2>${L.dialog.title}</h2><div class="talk">${D.map(x=>`<div class="say ${x.who}">${pb(L.key,x.t,x.who=="B")}<div>${T(L,x.t)}${R(x.r)}<div>${x.zh}</div></div></div>`).join("")}</div><div class="row"><button class="btn" id="all">從頭播放</button><a class="btn go" href="#${L.key}-order">練習排句子</a></div></div>`;
     $("#all").onclick=async()=>{for(const x of D)if(!await speak(L.key,x.t,0,x.who=="B"))break}}
@@ -221,6 +221,46 @@ async function lang(L,tab){
     ${seen.length?`<h3>練過的 ${seen.length} 個${seen.length>100?"（列出最近 100 個）":""}</h3><ul class="list">${seen.slice(-100).map(x=>li(L,x)).join("")}</ul>`:""}</div>`;
     if(q.length)$("#rv").onclick=()=>quiz(L,shuf(q).slice(0,15),null)}
 }
+
+// ── 句型：data/grammar/<語言>.js，用到才載入 ──
+const PC=["基本句","否定","問句","時間與進行","想要、可以、必須","原因與目的","如果、就算","可是、雖然","比較與程度","連接與並列","名詞與修飾","助詞與標記","動詞變化","被動、使役、給予","推測與傳聞","請求與禮貌","語氣詞","數量與範圍","固定說法與書面語"];
+const pats=L=>L.pats?Promise.resolve(L.pats):load(`data/grammar/${L.key}.js`).then(()=>LM.addPats(L));
+const pdone=(L,x)=>best(L,"p:"+x.t+x.zh)>0,ph=(L,x)=>`#${L.key}-p${x.i+1}`,pw=x=>"p"+(x.i/10|0);
+let PV={};
+const prow=(L,x)=>`<li><a href="${ph(L,x)}"><span class="lv">${x.lv}</span><span class="pt" lang="${L.tag}">${esc(x.t)}</span><span class="pz">${esc(x.zh)}</span>${pdone(L,x)?`<span class="dn" aria-label="學會了">✓</span>`:""}</a></li>`;
+async function patList(L,box){
+  const h=location.hash;box.innerHTML="<p>句型載入中…</p>";
+  try{await pats(L)}catch{if(h==location.hash)box.innerHTML="<p>句型載入失敗，請重新整理。</p>";return}
+  if(h!=location.hash||!box.isConnected)return;
+  const lvs=[...new Set(L.pats.map(x=>x.lv))],v=PV[L.key]??={lv:lvs[0],q:"",cat:null};
+  box.innerHTML=`<div class="lvs" role="group" aria-label="程度">${lvs.map(l=>`<button class="btn" data-l="${l}">${l}</button>`).join("")}<button class="btn" data-l="">全部</button></div><input class="field" id="pf" type="search" placeholder="找句型，例如：因為、比較" aria-label="找句型" value="${esc(v.q)}"><p id="pn" role="status"></p><div id="pl"></div>`;
+  const draw=()=>{const q=norm(v.q.trim()).replace(/[\s～~-]/g,""),inL=L.pats.filter(x=>!v.lv||x.lv==v.lv),xs=q?L.pats.filter(x=>(x.nk??=norm([x.t,x.zh,...x.ex.flatMap(e=>[e.t,e.r,e.zh])].join("|")).replace(/[\s～~-]/g,"")).includes(q)):inL;
+    $$(".lvs button").forEach(b=>b.setAttribute("aria-pressed",!q&&b.dataset.l==v.lv));
+    $("#pn").innerHTML=q?`找到 ${xs.length} 個句型`:`${xs.length} 個句型，學會 ${xs.filter(x=>pdone(L,x)).length} 個`;
+    if(q){$("#pl").innerHTML=`<ul class="plist">${xs.slice(0,80).map(x=>prow(L,x)).join("")}</ul>${xs.length>80?"<p>只列出前 80 個，多打幾個字會更準。</p>":""}`;return}
+    const cs=PC.map((n,c)=>[n,c,xs.filter(x=>x.c==c)]).filter(a=>a[2].length);if(!cs.some(a=>a[1]==v.cat))v.cat=cs[0]?.[1];
+    $("#pl").innerHTML=cs.map(([n,c,a])=>`<details name="pc" data-c="${c}" ${c==v.cat?"open":""}><summary><b>${n}</b><span>${a.length}</span></summary><ul class="plist">${c==v.cat?a.map(x=>prow(L,x)).join(""):""}</ul></details>`).join("");
+    $$("details").forEach(d=>d.ontoggle=()=>{if(!d.open)return;v.cat=+d.dataset.c;const u=$("ul",d);if(!u.childElementCount)u.innerHTML=xs.filter(x=>x.c==v.cat).map(x=>prow(L,x)).join("")})};
+  $$(".lvs button").forEach(b=>b.onclick=()=>{v.lv=b.dataset.l;v.q=$("#pf").value="";draw()});
+  $("#pf").oninput=e=>{v.q=e.target.value;draw()};draw()}
+async function patPage(L,i){
+  const h=location.hash;app.innerHTML=`<section class="band"><div class="narrow"><h2>句型載入中…</h2></div></section>`;
+  try{await pats(L)}catch{app.innerHTML=`<section class="band"><div class="narrow"><h2>句型載入失敗，請重新整理。</h2></div></section>`;return}
+  if(h!=location.hash)return;const x=L.pats[i];if(!x)return lang(L,"grammar");
+  const same=L.pats.filter(y=>y.lv==x.lv),at=same.indexOf(x),nx=same[at+1]||L.pats[i+1],pv=same[at-1],cmp=x.cmp.map(c=>[L.pats.find(y=>y.t==c.t),c]);
+  app.innerHTML=`<section class="band rhero"><div class="narrow"><p><a href="#${L.key}-grammar">回句型</a>　${x.lv}・${PC[x.c]}</p><h1 lang="${L.tag}" class="ph">${esc(x.t)}</h1><p class="zh">${esc(x.zh)}</p></div></section>
+  <section class="band"><div class="narrow"><p class="say1">${esc(x.b)}</p>${x.src[0]=="!"?`<p class="byex">用法依實際例句歸納</p>`:""}${x.f?`<h2>怎麼接</h2><p class="form" lang="${L.tag}">${esc(x.f)}</p>`:""}
+  <h2>例句</h2><ul class="list">${x.ex.map((e,j)=>`<li ${j&&!pdone(L,x)?"hidden":""}><div>${T(L,e.t)}${R(e.r)}<div class="z">${esc(e.zh)}</div></div>${pb(L.key,e.t,0,pw(x))}</li>`).join("")}</ul>
+  ${cmp.length?`<h2>容易搞混</h2><ul class="plist cmp">${cmp.map(([y,c])=>`<li>${y?`<a href="${ph(L,y)}">`:"<div>"}<span class="pt" lang="${L.tag}">${esc(c.t)}</span><span class="pz">${esc(c.n)}</span>${y?"</a>":"</div>"}</li>`).join("")}</ul>`:""}
+  <h2>試試看</h2><div id="pq"></div><div class="row" style="margin-top:28px">${pv?`<a class="btn" href="${ph(L,pv)}">上一個</a>`:""}${nx?`<a class="btn go" href="${ph(L,nx)}">下一個</a>`:""}</div></div></section>`;
+  // 小練習：從同程度的例句裡挑出用這個句型的那一句
+  const e=x.ex[x.ex.length-1],pool=shuf(L.pats.filter(y=>y!=x&&y.t!=x.t&&!x.cmp.some(c=>c.t==y.t)&&Math.abs(y.i-x.i)<150)).flatMap(y=>y.ex.slice(0,1)),op=[e];
+  for(const y of pool)if(op.length<3&&!op.some(o=>o.t==y.t||o.zh==y.zh))op.push(y);
+  const os=shuf(op),box=$("#pq");
+  box.innerHTML=`<p class="z">「${esc(e.zh)}」怎麼說？</p><div class="opts" style="margin-top:10px">${os.map((o,i)=>`<button class="opt" data-i="${i}" lang="${L.tag}">${esc(o.t)}</button>`).join("")}</div><div class="fb" role="status"></div>`;
+  $$(".opt",box).forEach(b=>b.onclick=()=>{const ok=os[b.dataset.i]==e,fb=$(".fb",box);
+    if(ok){$$(".opt",box).forEach(o=>o.disabled=true);b.classList.add("ok");$$(".list li[hidden]").forEach(l=>l.hidden=false);S.best[L.key+"p:"+x.t+x.zh]=100;save();speak(L.key,e.t,0,0,pw(x))}else{b.classList.add("no");b.disabled=true}
+    fb.className="fb "+(ok?"y":"n");fb.textContent=ok?"答對了，這個句型學會了。":"不是這句，看看上面的接法再選一次。"})}
 
 // ── 單元：字卡／清單 ──
 const LV=1000,GP=20;
@@ -323,13 +363,14 @@ let keys={};
 addEventListener("keydown",e=>{if(!e.target.matches("input,select")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&keys[e.key]){e.preventDefault();keys[e.key]()}});
 async function route(ev){
   turn++;au.pause();keys={};
-  const [a,b="",c=""]=location.hash.slice(1).split("-"),L=Object.hasOwn(langs,a)&&langs[a],m=b.match(/^([uqvgtrcw])(\d+)$/),u=m&&m[2]-1,h=location.hash;
+  const [a,b="",c=""]=location.hash.slice(1).split("-"),L=Object.hasOwn(langs,a)&&langs[a],m=b.match(/^([uqvgtrcwp])(\d+)$/),u=m&&m[2]-1,h=location.hash;
   document.body.style.setProperty("--c",L?L.color:"");
   document.title=(L?L.name+"・":"")+"語言夜市";side();
   if(ev){scrollTo(0,0);app.focus({preventScroll:true})}
   if(!L)return a=="compare"?compare():a=="search"?search():home();
   if(!L.roots&&!await need(L)||h!=location.hash)return;side();
   const k=m?.[1];
+  if(k=="p"&&u>=0)return patPage(L,u);
   if(k&&"uq".includes(k)&&units[u]){const U=unitSet(L,u);k=="u"?unit(L,U):quiz(L,U.xs,U)}
   else if(k=="v"&&u>=0)level(L,u);
   else if(k&&"gt".includes(k)&&u>=0){const U=wordSet(L,u);if(!U.xs.length)lang(L,"words");else k=="g"?unit(L,U):quiz(L,U.xs,U)}

@@ -1,7 +1,7 @@
 LM.langs.km={name:"柬埔寨語",self:"ភាសាខ្មែរ",hi:"សួស្តី",tag:"km",color:"#7b4a1e",nospace:1,where:"柬埔寨",speakers:"又稱高棉語，文字源自南印度",
 intro:"沒有聲調，但母音很多。子音分兩組，同一個母音符號遇到不同組的子音會唸成不同的音。",
 items:`សួស្តី|suə-sdəy|對長輩、正式場合用 ជម្រាបសួរ
-អរុណសួស្តី|a-run suə-sdəy
+អរុណសួស្តី|'a'run suəsdəy
 រាត្រីសួស្តី|riə-trəy suə-sdəy
 លាហើយ|liə haəy|正式說 ជម្រាបលា
 អ្នកសុខសប្បាយទេ?|neak sok sabaay tee
@@ -10,14 +10,14 @@ items:`សួស្តី|suə-sdəy|對長輩、正式場合用 ជម្រា
 ខ្ញុំឈ្មោះម៉ី|khnyom chhmuəh mey
 រីករាយដែលបានស្គាល់អ្នក|riik-riəy dael baan skoal neak
 ខ្ញុំមកពីតៃវ៉ាន់|khnyom mɔɔk pii tay-wan
-អរគុណ|ɑɑ-kun
-មិនអីទេ|min əy tee|「不客氣」和「沒關係」同一句
+អរគុណ|'ɑɑ kun
+មិនអីទេ|mɨn 'əy tei|「不客氣」和「沒關係」同一句
 សុំទោស|som tooh
-មិនអីទេ|min əy tee|「不客氣」和「沒關係」同一句
+មិនអីទេ|mɨn 'əy tei|「不客氣」和「沒關係」同一句
 បាទ|baat|男性用；女性說 ចាស（chaah）
 មិនមែនទេ|min mɛɛn tee
 សូមរង់ចាំបន្តិច|soom rung-cham bɑn-təch
-ខ្ញុំមិនយល់ទេ|khnyom min yuəl tee
+ខ្ញុំមិនយល់ទេ|khñom mɨn yŭəl tei
 សូមនិយាយម្តងទៀត|soom ni-yiəy mdɑɑng tiət
 អ្នកចេះនិយាយភាសាអង់គ្លេសទេ?|neak cheh ni-yiəy phiə-saa ɑng-kleeh tee
 មួយ|muəy
@@ -26,37 +26,37 @@ items:`សួស្តី|suə-sdəy|對長輩、正式場合用 ជម្រា
 បួន|buən
 ប្រាំ|pram
 ប្រាំមួយ|pram-muəy|五＋一
-ប្រាំពីរ|pram-pəl|五＋二
+ប្រាំពីរ|pram pii|五＋二
 ប្រាំបី|pram-bəy|五＋三
 ប្រាំបួន|pram-buən|五＋四
 ដប់|dɑp
 ថ្ងៃនេះ|thngay nih
 ថ្ងៃស្អែក|thngay s-aek
-ម្សិលមិញ|msəl-mənh
-ឥឡូវនេះ|əy-ləw nih
-ព្រឹក|prək
+ម្សិលមិញ|msəl mɨñ
+ឥឡូវនេះ|'əyləw nih
+ព្រឹក|prɨk
 យប់|yup
-ថ្ងៃចន្ទ|thngay chan
-ថ្ងៃអាទិត្យ|thngay aa-tət
+ថ្ងៃចន្ទ|thngay can
+ថ្ងៃអាទិត្យ|thngay 'aatɨt
 ឥឡូវម៉ោងប៉ុន្មាន?|əy-ləw maong pon-maan
 ពេលណា?|peel naa
-ខ្ញុំ|khnyom
-អ្នក|neak|常改稱 បង（哥哥姊姊）
-ឪពុក|əw-puk
+ខ្ញុំ|khñom
+អ្នក|nĕək|常改稱 បង（哥哥姊姊）
+ឪពុក|'əwpuk
 ម្តាយ|mdaay
 បងប្រុស|bɑɑng proh
-ប្អូនស្រី|p-oun srəy
-មិត្តភក្តិ|mət-pheak
+ប្អូនស្រី|p'oun srəy
+មិត្តភក្តិ|mɨtta'phĕək
 គ្រូ|kruu
 ក្មេង|kmeeng
 គ្រួសារ|kruə-saa
 ទឹក|tɨk
 បាយ|baay|「吃飯」就說 ញ៉ាំបាយ
 មី|mii
-សាច់មាន់|sach moan
+សាច់មាន់|sac mŏən
 ត្រី|trəy
 ស៊ុត|sut|也說 ពង，雞蛋是 ពងមាន់
-ផ្លែឈើ|phlae chhəə
+ផ្លែឈើ|phlae chəə
 កាហ្វេ|kaa-fee
 តែ|tae
 ស្ករ|skɑɑ
@@ -91,32 +91,32 @@ items:`សួស្តី|suə-sdəy|對長輩、正式場合用 ជម្រា
 បង់តាមកាតបានទេ?|bɑng taam kaat baan tee
 មានធំជាងនេះទេ?|miən thom chiəng nih tee
 ធំ|thom
-តូច|tooch
+តូច|touc
 ក្តៅ|kdaw
-ត្រជាក់|trɑ-cheak
+ត្រជាក់|trɑcĕək
 ថ្មី|thməy
 ថ្លៃ|thlay
 ថោក|thaok
-ស្អាត|s-aat|也有「乾淨」的意思
+ស្អាត|s'aat|也有「乾淨」的意思
 លឿន|lɨən
 យឺត|yɨɨt
-ញ៉ាំ|nyam
+ញ៉ាំ|ñam
 ផឹក|phək
 ទៅ|tɨw
 មក|mɔɔk
 មើល|məəl
 ស្តាប់|sdap
 និយាយ|ni-yiəy
-ទិញ|tɨnh
-គេង|keeng
+ទិញ|tɨñ
+គេង|keing
 រៀន|riən
 ជួយផង!|chuəy phɑɑng
 ខ្ញុំវង្វេងផ្លូវ|khnyom wung-weeng phləw
 ខ្ញុំមិនស្រួលខ្លួនទេ|khnyom min sruəl khluən tee
 សូមហៅគ្រូពេទ្យ|soom haw kruu-pɛɛt
-មន្ទីរពេទ្យ|mun-tii pɛɛt
-ប៉ូលិស|poo-lih
-ឱសថស្ថាន|ao-sɑt-sthaan
+មន្ទីរពេទ្យ|mŭəntii pɛɛt
+ប៉ូលិស|poulih
+ឱសថស្ថាន|'aosɑtthahsthaan
 ខ្ញុំបាត់លិខិតឆ្លងដែន|khnyom bat li-khət chhlɑɑng daen
 ឈឺនៅទីនេះ|chhɨɨ nɨw tii nih
 ខ្ញុំអាលែកស៊ីសណ្តែកដី|khnyom aa-lɛɛk-sii sɑn-daek dəy`,
